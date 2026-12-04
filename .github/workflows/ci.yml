@@ -12,9 +12,9 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  # nshm dependencies (nsh.json "dependencies") ship in NSH's nightly builds
-  # after 0.6.1; 0.6.1 itself only knows an app's own crates.
-  NSH_ARCHIVE: https://github.com/longbridge/nsh/releases/download/nightly/nsh-linux-x86_64.tar.gz
+  # The NSH release the crate is built and tested against.
+  NSH_VERSION: v0.8.0
+  NSH_ARCHIVE: https://github.com/longbridge/nsh/releases/download/v0.8.0/nsh-linux-x86_64.tar.gz
 
 jobs:
   lint:
@@ -131,16 +131,17 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             examples/playground/target
-          key: nsh-nightly-${{ hashFiles('Cargo.toml', 'src/**') }}
-          restore-keys: nsh-nightly-
+          key: nsh-v0.8.0-${{ hashFiles('Cargo.toml', 'src/**') }}
+          restore-keys: nsh-v0.8.0-
       - name: GTK 4 (the Linux development host)
         run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev
-      - name: Install nsh (nightly)
+      - name: Install nsh (${{ env.NSH_VERSION }})
         run: |
           mkdir -p "$HOME/nsh-dist"
           curl -fsSL "$NSH_ARCHIVE" | tar -xz -C "$HOME/nsh-dist"
           echo "$HOME/nsh-dist/nsh/bin" >> "$GITHUB_PATH"
-      - run: nsh --version
+      - name: nsh --version is the release
+        run: nsh --version | tee /dev/stderr | grep -F "nsh ${NSH_VERSION#v} "
       - name: nsh check (TSX type check against the crate's generated types)
         working-directory: examples/playground
         run: nsh check

@@ -37,8 +37,8 @@ nsh = ["dep:nsh-core", "dep:nsh-base"]
 
 [dependencies]
 libm = "0.2.16"
-nsh-core = { version = "0.6", optional = true }
-nsh-base = { version = "0.6", optional = true, default-features = false, features = ["editor"] }
+nsh-core = { version = "0.8", optional = true }
+nsh-base = { version = "0.8", optional = true, default-features = false, features = ["editor"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 rayon = { version = "1.10", optional = true }

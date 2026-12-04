@@ -27,7 +27,7 @@ or, in a crate's `Cargo.toml`:
 nsh-gpu-lexer = { git = "https://github.com/AkaraChen/nsh-gpu-lexer" }
 ```
 
-It is not on crates.io yet. It needs `nsh-core` / `nsh-base` 0.6, and an NSH that installs nshm (`nsh add`, nsh.json `"dependencies"`): the nightly builds after 0.6.1 (`nsh update nightly`). A Rust app can depend on the crate in its `Cargo.toml` with any NSH 0.6.
+It is not on crates.io yet. It needs `nsh-core` / `nsh-base` 0.8 and NSH 0.8 (`nsh update`); CI runs against the v0.8.0 release.
 
 ## TSX
 
@@ -216,7 +216,7 @@ of three.min.js on an Apple M4 Pro.
 - wasm32 builds: CPU only, the NSH module, and `web-gpu`;
 - GPU parity on Mesa lavapipe (software Vulkan) with f16 and with f32 storage, and on the macOS runner's Metal
   device (Apple Paravirtual device; skipped, not failed, if a VM exposes none);
-- `nsh check` and `nsh test` of `examples/playground` with NSH's nightly build (nshm `"dependencies"` are newer than the 0.6.1 release): `GpuLexer.parse` / `parseSync`, the editor
+- `nsh check` and `nsh test` of `examples/playground` with the NSH v0.8.0 release: `GpuLexer.parse` / `parseSync`, the editor
   highlighted only after `installFallback`, an editor left alone staying plain, `useGpuLexerDecorations`, and
   `renderLexedCodeBlock`, checked through the colors the headless runner resolves (`app.spanStyle`);
 - that `scripts/sync-upstream.mjs` and `scripts/golden.mjs` reproduce the committed model, shader, bundle and
