@@ -1,5 +1,5 @@
 {
-  "nsh": ">=0.8",
+  "nsh": "^0.9.0",
   "exports": {
     "nsh-gpu-lexer/editor": "tsx/editor.tsx",
     "nsh-gpu-lexer/text-view": "tsx/text-view.tsx"
